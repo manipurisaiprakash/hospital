@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Patients</h2>
+
+<!-- Add Patient Form -->
+<form method="POST" action="/add_patient" class="row g-3 mb-4">
+    <input class="form-control col-md-4" name="name" placeholder="Name" required>
+    <input class="form-control col-md-4" name="age" placeholder="Age" required>
+    <input class="form-control col-md-4" name="disease" placeholder="Disease" required>
+    <button class="btn btn-primary mt-2">Add Patient</button>
+</form>
+
+<!-- Import Excel Button -->
+<a href="/import_excel" class="btn btn-success mb-3">📥 Import Patients from Excel</a>
+
+<!-- Patients Table -->
+<table class="table table-striped table-bordered">
+    <tr>
+        <th>ID</th><th>Name</th><th>Age</th><th>Disease</th>
+    </tr>
+    {% for p in patients %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.disease }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
